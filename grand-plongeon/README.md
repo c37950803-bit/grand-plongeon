@@ -95,7 +95,12 @@ Ce projet a été réalisé avec une aide importante de **Claude**, l’IA déve
 | [codedetective](https://github.com/zonasameh99-commits/codedetective) | zonasameh99-commits *(signature git, à confirmer)* |
 | [robiko](https://github.com/rana1jaber/robiko) | Rana Jaber *(signature git, à confirmer)* |
 
-Assemblage : **[VOTRE NOM]**
+## Contributeurs
+
+| Contributeur | Rôle |
+|---|---|
+| **[VOTRE NOM]** | choix du projet, exigences, sources, autorisations, installation |
+| **Claude** (Anthropic) | aide à la conception, au code, aux tests, aux traductions et à la documentation |
 
 ## Remerciements
 
