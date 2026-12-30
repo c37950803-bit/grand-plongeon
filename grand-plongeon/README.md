@@ -1,5 +1,12 @@
 # Grand Plongeon
 
+[![Release](https://img.shields.io/github/v/release/c37950803-bit/grand-plongeon?label=release&color=blue)](https://github.com/c37950803-bit/grand-plongeon/releases)
+[![Licence : voir LICENSE](https://img.shields.io/badge/licence-voir%20LICENSE-red.svg)](LICENSE)
+[![JavaScript : 90,0 %](https://img.shields.io/badge/JavaScript-90%2C0%20%25-f7df1e.svg)](https://github.com/c37950803-bit/grand-plongeon/search?l=javascript)
+[![CSS : 5,6 %](https://img.shields.io/badge/CSS-5%2C6%20%25-1572b6.svg)](https://github.com/c37950803-bit/grand-plongeon/search?l=css)
+[![HTML : 4,0 %](https://img.shields.io/badge/HTML-4%2C0%20%25-e34f26.svg)](https://github.com/c37950803-bit/grand-plongeon/search?l=html)
+[![Python : 0,4 %](https://img.shields.io/badge/Python-0%2C4%20%25-3776ab.svg)](https://github.com/c37950803-bit/grand-plongeon/search?l=Python)
+
 Un jeu de navigateur pour apprendre JavaScript en pilotant un sous-marin avec du vrai code. 198 activités, 17 zones, aucun audio, aucun compte.
 
 ## Lancer et vérifier
