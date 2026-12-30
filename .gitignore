@@ -1,0 +1,26 @@
+# dossiers de travail hors dépôt
+deep-js/
+javascript_avance/
+codedetective/
+robiko/
+1302A-Group14/
+grand-plongeon/sources/
+
+# archives et sauvegardes
+*.zip
+*.v1
+
+# dépendances et journaux
+node_modules/
+*.log
+
+# réglages locaux et secrets
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# note de travail
+Nouveau document texte.txt

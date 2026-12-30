@@ -1,0 +1,7 @@
+[
+  { "name": "Clownfish", "depth": 12 },
+  { "name": "Lionfish", "depth": 50 },
+  { "name": "Hatchetfish", "depth": 600 },
+  { "name": "Gulper eel", "depth": 1500 },
+  { "name": "Anglerfish", "depth": 2000 }
+]

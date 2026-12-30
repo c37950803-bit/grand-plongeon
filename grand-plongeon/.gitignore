@@ -1,0 +1,24 @@
+# copies des dépôts d'origine
+sources/
+
+# dépendances et journaux
+node_modules/
+*.log
+
+# réglages locaux et secrets
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# aucun audio ni application Android
+*.mp3
+*.wav
+*.ogg
+*.m4a
+*.apk
+
+# contient des adresses de courriel
+AUTEURS_A_VERIFIER.md

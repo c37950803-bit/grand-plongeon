@@ -1,0 +1,31 @@
+body {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 0 20px;
+  background: #07202a;
+  color: #e6fbf5;
+  font: 18px/1.5 system-ui, sans-serif;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+input, button {
+  font: inherit;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+}
+
+button {
+  background: #ffcf33;
+  color: #1c2430;
+  font-weight: bold;
+}
+
+li {
+  margin: 8px 0;
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grand Plongeon — État du projet (v2, 30/12/2026)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#0b152c; color:#e8eef8; margin:0; line-height:1.5; }
+  main { max-width: 1000px; margin: 0 auto; padding: 24px 20px 80px; }
+  h1 { color:#ffd166; font-size: 1.8rem; margin-bottom: .2em; }
+  h2 { color:#7bdff2; border-bottom: 1px solid #27406b; padding-bottom: 6px; margin-top: 2.2em; }
+  h4 { color:#b8c7e0; margin: 1.2em 0 .4em; }
+  code { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: .9em; }
+  .banner { background:#13264a; border:1px solid #2d4f8a; border-left:5px solid #ffd166; padding:12px 16px; border-radius:6px; margin:16px 0; }
+  .ok { border-left-color:#57cc99; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .92em; }
+  th, td { border: 1px solid #27406b; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background:#13264a; }
+  ul, ol { padding-left: 1.4em; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:10px; font-size:.78em; font-weight:600; }
+  .t-ok { background:#1d4d3a; color:#9ef0c9; }
+  .t-todo { background:#5a1e1e; color:#ffb3b3; }
+  .small { font-size:.88em; color:#b8c7e0; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Grand Plongeon — État du projet (version 2)</h1>
+<p class="small">Document généré le <b>30 décembre 2026</b> à la racine du dossier de travail. Il sert de mémoire pour la prochaine connexion.</p>
+
+<div class="banner ok">
+<b>Version 2 installée : 198 activités OK.</b><br>
+Le <b>30 décembre 2026</b>, <code>tools_v2/</code> et <code>tests_v2/</code> ont été extraits du zip <code>tools_v2 .zip</code> (un espace dans le nom), puis la commande unique <code>node tools_v2/apply.js</code> a été lancée depuis la racine. Code de sortie : 0. Les 82 leçons restantes ont ensuite été traduites à la main (section 2). Le jeu est jouable en français ; il reste des vérifications humaines (voir section 3).
+</div>
+
+<div class="banner">
+<b>Note du projet : 18 / 20</b> (au 30/12/2026 ; avant la version 2, la note était de 15 / 20).
+</div>
+<table>
+<tr><th>Critère</th><th>Points</th><th>Pourquoi</th></tr>
+<tr><td>198 activités, test des solutions OK</td><td>4 / 4</td><td><code>198 activités OK</code></td></tr>
+<tr><td>17 missions manuelles et aperçus de page</td><td>3 / 3</td><td>ajoutées et vérifiées</td></tr>
+<tr><td>Français complet</td><td>5 / 5</td><td>194 libellés, interface, titres, 114 leçons sur 114, pages du projet</td></tr>
+<tr><td>Outils v2 et fichiers du jeu</td><td>4 / 4</td><td><code>apply.js</code> sort 0, rapports écrits, README, LICENSE, manifeste et <code>sw.js</code> à jour</td></tr>
+<tr><td>Nettoyage</td><td>2 / 2</td><td>anciennes arborescences, doublon <code>LICENSE (1)</code> supprimés</td></tr>
+<tr><td>Vérifications humaines restantes</td><td>0 / 2</td><td>moins 1 : auteurs à confirmer et « [VOTRE NOM] » ; moins 1 : projet final et aspect visuel non essayés dans un navigateur, pas d’essai avec des débutants</td></tr>
+<tr><td><b>Total</b></td><td><b>18 / 20</b></td><td>il manque les contrôles qui demandent un humain</td></tr>
+</table>
+
+<h2>1. État actuel</h2>
+<table>
+<tr><th>Sujet</th><th>État</th><th>Détail</th></tr>
+<tr><td>Activités</td><td><span class="tag t-ok">FAIT</span></td><td>198 sur 198 ; <code>node tests/levels.test.js</code> affiche <code>198 activités OK</code></td></tr>
+<tr><td>17 missions manuelles <code>bip-…</code></td><td><span class="tag t-ok">FAIT</span></td><td>ajoutées dans <code>js/extra-manuel.js</code> (17 activités ajoutées)</td></tr>
+<tr><td>Libellés de tests</td><td><span class="tag t-ok">FAIT</span></td><td>194 libellés traduits dans <code>js/levels.js</code> (table <code>FR_LIBELLES</code>)</td></tr>
+<tr><td>Interface, titres, zones, manifeste</td><td><span class="tag t-ok">FAIT</span></td><td>français ; <code>manifest.webmanifest</code> : « Grand Plongeon », langue « fr »</td></tr>
+<tr><td>Pages du projet final</td><td><span class="tag t-ok">FAIT</span></td><td><code>project/index.html</code>, <code>project/guide.html</code>, <code>project/guide.js</code> en français ; les textes produits par le code restent en anglais (des exercices les attendent)</td></tr>
+<tr><td>Leçons deep-js</td><td><span class="tag t-ok">FAIT</span></td><td>114 sur 114 : 32 par lots (zones 1 à 5) puis 82 traduites à la main dans <code>js/fr.js</code> (bloc <code>// v4</code>) et ajoutées en <code>tools_v2/traductions/lot-04.json</code></td></tr>
+<tr><td>Auteurs</td><td><span class="tag t-todo">À CONFIRMER</span></td><td>codedetective = zonasameh99-commits ; robiko = Rana Jaber (signatures git, à confirmer par un humain)</td></tr>
+<tr><td>Nom de l'assembleur</td><td><span class="tag t-todo">À FAIRE</span></td><td>remplacer « [VOTRE NOM] » dans <code>README.md</code> et <code>LICENSE</code></td></tr>
+<tr><td>Essai navigateur automatique (Chromium)</td><td><span class="tag t-ok">FAIT</span></td><td>d'après <code>README.md</code> : 193 activités réussies ; les 5 étapes du projet final (plusieurs fichiers) n'ont pas été essayées ; l'aspect visuel n'a pas été relu</td></tr>
+<tr><td>Essai avec des débutants</td><td><span class="tag t-todo">À FAIRE</span></td><td>demande de vraies personnes</td></tr>
+</table>
+
+<h2>2. Ce qui a été fait le 30/12/2026</h2>
+<ol>
+  <li><b>Version 1</b> : <code>kit_outils.zip</code> décompressé dans <code>grand-plongeon/</code>, puis <code>node tools/installer.js ".."</code> depuis ce dossier. Sortie : <code>181 activités OK</code>. Les 4 projets sources (<code>deep-js</code>, <code>javascript_avance</code>, <code>codedetective</code>, <code>robiko</code>) sont recopiés dans <code>grand-plongeon/sources/</code>.</li>
+  <li><b>Version 2</b> : <code>tools_v2/</code> et <code>tests_v2/</code> extraits à la racine depuis <code>tools_v2 .zip</code> (16 entrées). Commande : <code>node tools_v2/apply.js</code> depuis la racine. Code de sortie : 0.
+    <ul>
+      <li><code>tools_v2/missions.js</code> : ajout des 17 missions <code>bip-…</code> dans <code>js/extra-manuel.js</code>.</li>
+      <li><code>tools_v2/francais.js</code> : ajout de <code>FR_LIBELLES</code> et des leçons des lots <code>lot-01</code>, <code>lot-02</code>, <code>lot-03</code> dans <code>js/fr.js</code> ; traduction des libellés à l'exécution dans <code>js/lang.js</code>.</li>
+      <li><code>apply.js</code> : aperçus de page des missions (<code>js/extra-manuel.js</code>), correction de <code>bip-lou-predire</code> (<code>js/extra-bip.js</code>), traduction de <code>project/</code>, nouveau <code>README.md</code> (l'ancien est gardé en <code>README.md.v1</code>), mise à jour de <code>LICENSE</code>, suppression du doublon <code>LICENSE (1)</code>, version du cache <code>sw.js</code>.</li>
+      <li><code>tests_v2/verifie.js</code> : 5 contrôles, tous OK (198 activités, test des solutions, aperçus de page, projet en français, pas de doublon LICENSE).</li>
+    </ul>
+    Sortie : <code>198 activités OK</code> ; <code>Libellés : 194 | leçons : 32/114</code> ; aperçus : 11.</li>
+  <li><b>Rapports produits à la racine</b> : <code>RAPPORT_V2.md</code>, <code>RAPPORT_FRANCAIS.md</code> (liste des leçons restantes), <code>RAPPORT_MISSIONS.md</code>.</li>
+  <li><b>Traduction des 82 leçons restantes</b> (zones 6 à 17) : faite à la main le 30/12/2026, directement dans <code>js/fr.js</code> (<code>Object.assign(FR_LECONS, …)</code> en fin de fichier, bloc <code>// v4</code>), puis enregistrée dans <code>tools_v2/traductions/lot-04.json</code> pour que <code>node tools_v2/apply.js</code> redonne le même résultat. Sortie : <code>198 activités OK</code> ; <code>Libellés : 194 | leçons : 114/114</code> ; <code>verifie.js</code> : 5 contrôles OK, 0 leçon encore en anglais.</li>
+  <li><b>Ce fichier</b> : mis à jour (version 2) ; les anciennes arborescences et le code recopié ont été supprimés.</li>
+</ol>
+
+<h2>3. Ce qui reste à faire</h2>
+<table>
+<tr><th>#</th><th>Tâche</th><th>Où</th><th>Statut</th></tr>
+<tr><td>1</td><td>Confirmer les auteurs et remplacer « [VOTRE NOM] » par le nom de l'assembleur</td><td><code>README.md</code>, <code>LICENSE</code></td><td><span class="tag t-todo">À FAIRE</span></td></tr>
+<tr><td>2</td><td>Essayer les 5 étapes du projet final dans un navigateur et relire l'aspect visuel</td><td>navigateur (<code>cd grand-plongeon &amp;&amp; npx serve .</code>)</td><td><span class="tag t-todo">À FAIRE</span></td></tr>
+<tr><td>3</td><td>Essai avec des débutants, puis mise en ligne</td><td>humain</td><td><span class="tag t-todo">À FAIRE</span></td></tr>
+</table>
+
+<p class="small">Toutes les traductions sont faites : les lots <code>lot-01.json</code> à <code>lot-04.json</code> dans <code>tools_v2/traductions/</code> couvrent les 114 leçons (chaque entrée associe un identifiant de leçon à <code>{ "l": …, "q": …, "h": … }</code>). Après une traduction, relancer <code>node tools_v2/apply.js</code> depuis la racine et vérifier <code>node tests/levels.test.js</code> depuis <code>grand-plongeon/</code> (<code>198 activités OK</code> attendu).</p>
+
+<h2>4. Fichiers clés</h2>
+<ul>
+  <li><b>Dossier parent (racine)</b> : <code>grand-plongeon/</code> (le jeu), <code>tools_v2/</code> (scripts v2 + traductions, dont <code>traductions/lot-01.json</code> à <code>lot-04.json</code>), <code>tests_v2/</code> (contrôles), <code>RAPPORT_V2.md</code>, <code>RAPPORT_FRANCAIS.md</code>, <code>RAPPORT_MISSIONS.md</code>, <code>README.md</code> (+ <code>README.md.v1</code>), <code>README_V2.md</code>, <code>LICENSE</code>, <code>ETAT_PROJET.html</code>, <code>kit_outils.zip</code>, <code>tools_v2 .zip</code>.</li>
+  <li><b>Dans <code>grand-plongeon/</code></b> : <code>index.html</code>, <code>sw.js</code>, <code>manifest.webmanifest</code>, <code>js/</code> (<code>app.js</code>, <code>lang.js</code>, <code>fr.js</code>, <code>levels.js</code>, <code>order.js</code>, <code>runner.js</code>, <code>bip-runner.js</code>, <code>extra-bip.js</code>, <code>extra-bip-code.js</code>, <code>extra-cd.js</code>, <code>extra-robiko.js</code>, <code>extra-manuel.js</code>, <code>art.js</code>, <code>count.js</code>, <code>install.js</code>), <code>project/</code>, <code>css/</code>, <code>fonts/</code>, <code>icons/</code>, <code>sources/</code> (copie de travail des 4 projets), <code>tools/</code> (kit v1, intact), <code>tests/levels.test.js</code>, <code>README.md</code>, <code>LICENSE</code>, <code>GUIDE_DEVELOPPEUR.md</code>, <code>AUTEURS_A_VERIFIER.md</code>, <code>FICHIERS_UTILISES.md</code>.</li>
+</ul>
+
+<h2>5. Critères de fin (rappel du guide)</h2>
+<ol>
+<li>Le test affiche <code>198 activités OK</code>. <span class="tag t-ok">FAIT</span></li>
+<li>Quiz, prédictions, grille, enquête et projet final essayés dans un navigateur.</li>
+<li>Plus aucun texte anglais à l'écran (114 leçons en français). <span class="tag t-ok">FAIT</span></li>
+<li>Auteurs confirmés dans <code>README.md</code> et <code>LICENSE</code>.</li>
+<li>Essai avec quelques débutants, puis mise en ligne.</li>
+</ol>
+<p class="small">Ne pas reprendre la configuration Firebase, le code formateur en clair de Bip, l'audio, ni l'application Android. Ne pas reprendre <code>1302A-Group14</code> (Python, exclu).</p>
+
+</main>
+</body>
+</html>

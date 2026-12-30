@@ -1,0 +1,102 @@
+{
+ "functions": {
+  "l": "<p>Une <b>fonction</b> est un groupe de lignes qui porte un nom. On l’écrit une fois et on la lance autant de fois qu’on veut.</p><p>Écrire la fonction ne fait rien : il faut l’<b>appeler</b> avec des parenthèses.</p>",
+  "q": "Écrivez une fonction <code>step</code> qui avance à droite puis descend. Appelez-la trois fois pour descendre l’escalier.",
+  "h": "Deux ordres entre les accolades. Sous la fonction, écrivez <code>step();</code> trois fois."
+ },
+ "return": {
+  "l": "<p>Une fonction peut recevoir des valeurs et en rendre une. Les noms entre parenthèses sont des <b>paramètres</b>. <code>return</code> renvoie la réponse et arrête la fonction.</p>",
+  "q": "Écrivez <code>double(n)</code>, qui renvoie n fois 2, et <code>area(width, height)</code>, qui renvoie width fois height.",
+  "h": "Dans <code>double</code>, écrivez <code>return n * 2;</code>. Si vous obtenez <code>undefined</code>, il manque le <code>return</code>."
+ },
+ "defaults": {
+  "l": "<p>Si l’on appelle une fonction sans valeur, le paramètre vaut <code>undefined</code> (« rien ici »). On peut fixer une valeur <b>par défaut</b> avec <code>=</code>.</p>",
+  "q": "Écrivez <code>greet(name)</code>. <code>greet(\"Sam\")</code> renvoie <code>Hello, Sam!</code> et <code>greet()</code> renvoie <code>Hello, diver!</code>",
+  "h": "Première ligne : <code>function greet(name = \"diver\") {</code>"
+ },
+ "arrows": {
+  "l": "<p>Une <b>fonction fléchée</b> est une écriture courte. Avec une seule expression après <code>=&gt;</code>, la réponse est renvoyée automatiquement.</p><p>Les flèches sont partout en JavaScript moderne.</p>",
+  "q": "Écrivez deux fonctions fléchées : <code>half</code>, qui renvoie n divisé par 2, et <code>isDeep</code>, qui renvoie true si la profondeur dépasse 200.",
+  "h": "<code>depth &gt; 200</code> vaut déjà <code>true</code> ou <code>false</code> : <code>isDeep</code> peut le renvoyer directement."
+ },
+ "compose": {
+  "l": "<p>Une fonction peut en appeler d’autres. De petites fonctions qui coopèrent se lisent et se réparent mieux qu’une grosse.</p><p><code>Math.ceil(2.1)</code> arrondit <b>vers le haut</b> : 3. <code>Math.floor</code> arrondit vers le bas et <code>Math.round</code> au plus proche.</p>",
+  "q": "Chaque plongeur consomme 20 litres par minute. Écrivez <code>airNeeded(divers, minutes)</code>, puis <code>tanksNeeded(divers, minutes)</code>, qui appelle <code>airNeeded</code> et renvoie le nombre de bouteilles de 2000 litres, arrondi vers le haut.",
+  "h": "<code>tanksNeeded</code> renvoie <code>Math.ceil(airNeeded(divers, minutes) / 2000)</code>."
+ },
+ "bug-functions": {
+  "l": "<p>Ces fonctions répondent faux ou pas du tout. Si une fonction donne <code>undefined</code>, cherchez d’abord un <code>return</code> manquant.</p>",
+  "q": "Réparez les trois. <code>triple(4)</code> vaut 12. <code>taxi(10)</code> vaut 5 au départ plus 2 par km, soit 25. <code>shout(\"go\")</code> vaut <code>GO!</code>",
+  "h": "Ajoutez <code>return</code> à la première. Dans la deuxième, seuls les km sont multipliés. Dans la troisième, retirez les accolades ou ajoutez <code>return</code>."
+ },
+ "try-functions": {
+  "l": "<p>Pas d’exemple. Préparez vos fonctions : qu’est-ce qui entre, qu’est-ce qui sort ?</p>",
+  "q": "Un billet coûte 20 pour un adulte et 8 pour un enfant. Écrivez <code>tickets(adults, children)</code>, où children vaut 0 s’il est absent. Puis <code>bill(adults, children)</code>, qui utilise <code>tickets</code> et renvoie un texte comme <code>Total: 48</code>. Puis <code>boats(people)</code> : le nombre de bateaux de 6 personnes, arrondi vers le haut.",
+  "h": "Valeur par défaut : <code>children = 0</code>. <code>Math.ceil(people / 6)</code> arrondit vers le haut."
+ },
+ "if": {
+  "l": "<p><code>if</code> exécute le code seulement quand le test est vrai. <code>else</code> l’exécute sinon.</p><p>On compare avec <code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code>, <code>===</code> (égal) et <code>!==</code> (différent). Un <code>=</code> range une valeur, trois comparent.</p>",
+  "q": "Écrivez <code>zone(depth)</code> : <code>\"shallow\"</code> quand la profondeur est inférieure à 200, <code>\"deep\"</code> sinon.",
+  "h": "Le test est <code>depth &lt; 200</code>. Vérifiez que 200 donne « deep »."
+ },
+ "logic": {
+  "l": "<p>On réunit des tests avec <code>&&</code> (et) et <code>||</code> (ou). <code>!</code> inverse vrai et faux.</p><p><code>else if</code> sert au-delà de deux cas. JavaScript s’arrête au premier test vrai : l’ordre compte.</p>",
+  "q": "Écrivez <code>alarm(air)</code> : <code>\"red\"</code> sous 20, <code>\"yellow\"</code> sous 50, sinon <code>\"green\"</code>. Puis <code>canDive(air, storm)</code> : vrai seulement si air vaut au moins 50 et sans tempête.",
+  "h": "Testez le rouge en premier. <code>canDive</code> tient en une ligne : <code>return air &gt;= 50 && !storm;</code>"
+ },
+ "for": {
+  "l": "<p>Une boucle <code>for</code> répète un nombre de fois prévu. Elle a trois parties : <b>départ</b>, <b>continuer tant que</b> et <b>après chaque tour</b>. <code>i++</code> ajoute 1 à i.</p>",
+  "q": "Le trajet répète trois fois la même forme : droite 2, bas 2, droite 2, haut 2. Mettez ces quatre déplacements dans une boucle.",
+  "h": "Quatre lignes entre les accolades : right(2), down(2), right(2), up(2)."
+ },
+ "while": {
+  "l": "<p>Une boucle <code>while</code> répète tant que son test est vrai, quand on ignore le nombre de tours.</p><p>Quelque chose doit changer à l’intérieur, sinon la boucle ne finit jamais (le jeu arrête alors votre code sans danger).</p><p><code>sub.canMove(\"right\")</code> renvoie true si la case suivante est libre ; il accepte aussi \"left\", \"up\" et \"down\".</p>",
+  "q": "L’eau est sombre, impossible de compter les cases. Allez à droite tant que possible, puis en bas, puis à gauche.",
+  "h": "Trois boucles à la suite, avec un déplacement chacune."
+ },
+ "sonar": {
+  "l": "<p>Une question d’entretien célèbre, FizzBuzz, en tenue de plongée : boucles, choix et restes.</p><p>Un nombre est divisible par 3 quand <code>n % 3 === 0</code>.</p>",
+  "q": "Écrivez <code>sonar(n)</code> : <code>\"pingpong\"</code> si n est divisible par 3 et par 5, <code>\"ping\"</code> par 3 seulement, <code>\"pong\"</code> par 5 seulement, sinon n. Puis <code>sumTo(n)</code>, qui additionne les nombres de 1 à n.",
+  "h": "Testez d’abord « les deux » : <code>n % 3 === 0 && n % 5 === 0</code>. Sinon 15 n’atteint jamais ce cas."
+ },
+ "bug-loops": {
+  "l": "<p>L’erreur de boucle la plus courante : un tour de trop ou de moins. Vérifiez à la main le premier et le dernier tour.</p>",
+  "q": "Réparez les deux fonctions. <code>sumTo(4)</code> vaut 10. <code>countEven(6)</code> compte 2, 4 et 6 : il vaut 3.",
+  "h": "Une somme commence à 0. <code>i &lt; n</code> s’arrête avant n. <code>count = 1</code> fixe le compte, sans ajouter."
+ },
+ "try-loops": {
+  "l": "<p>Pas d’exemple. Un nombre <b>premier</b> est plus grand que 1 et ne se divise que par 1 et lui-même : 7 l’est, 9 non (3 × 3).</p>",
+  "q": "Écrivez <code>isPrime(n)</code> (true ou false), puis <code>countPrimes(max)</code>, le nombre de premiers de 1 à max, en utilisant <code>isPrime</code>.",
+  "h": "Essayez les nombres de 2 à n - 1. Si l’un divise n, renvoyez false aussitôt ; si la boucle se termine, true. 1 n’est pas premier."
+ },
+ "equality": {
+  "l": "<p>Comparez avec <code>===</code>. <code>==</code> change d’abord les types : <code>\"5\" == 5</code> est vrai, ce qui cache des bugs. <code>!==</code> veut dire « différent ».</p><p>Un <code>if</code> accepte aussi des valeurs non booléennes. Seuls comptent pour faux : <code>false</code>, <code>0</code>, <code>\"\"</code>, <code>null</code>, <code>undefined</code> et <code>NaN</code> (valeurs <b>falsy</b>). Tout le reste est <b>truthy</b>.</p>",
+  "q": "Écrivez <code>sameValue(a, b)</code>, vrai seulement si valeur et type sont égaux, puis <code>hello(name)</code> : <code>Hi Sam</code> pour <code>\"Sam\"</code>, et <code>Who are you?</code> si le nom est vide ou absent.",
+  "h": "<code>return a === b;</code> Dans <code>hello</code>, écrivez <code>if (name)</code> : texte vide et undefined sont falsy."
+ },
+ "ternary": {
+  "l": "<p>Le <b>ternaire</b> choisit entre deux valeurs : <code>test ? valeurSiVrai : valeurSiFaux</code>. Pour plus long, un <code>if</code> normal se lit mieux.</p>",
+  "q": "Écrivez <code>light(depth)</code> : <code>\"on\"</code> au-delà de 100, sinon <code>\"off\"</code>. Puis <code>count(n)</code> : <code>1 diver</code> pour 1, <code>3 divers</code> pour 3. Un ternaire dans chacune.",
+  "h": "<code>depth &gt; 100 ? \"on\" : \"off\"</code>. Pour <code>count</code>, ajoutez au nombre un ternaire entre parenthèses."
+ },
+ "switch": {
+  "l": "<p><code>switch</code> compare une valeur à plusieurs choix, plus net que de nombreux <code>else if</code>.</p><p><code>break</code> arrête à la fin d’un cas, sinon le code tombe dans le suivant. Dans une fonction, <code>return</code> fait de même. <code>default</code> sert quand rien ne correspond.</p>",
+  "q": "Écrivez <code>flag(color)</code> avec un switch. <code>\"red\"</code> donne <code>stop</code>, <code>\"yellow\"</code> et <code>\"orange\"</code> donnent <code>slow</code>, <code>\"green\"</code> donne <code>go</code>, le reste <code>unknown</code>.",
+  "h": "<code>case \"red\": return \"stop\";</code> Placez <code>case \"yellow\":</code> et <code>case \"orange\":</code> l’un sous l’autre."
+ },
+ "breaks": {
+  "l": "<p>Dans une boucle, <code>break</code> sort aussitôt. <code>continue</code> passe au tour suivant.</p><p><code>do { } while (test)</code> ressemble à <code>while</code> mais s’exécute au moins une fois.</p>",
+  "q": "Écrivez <code>firstMultiple(n, from)</code> : le premier nombre à partir de <code>from</code> divisible par n. Puis <code>sumOdd(max)</code> : additionnez de 1 à max en sautant les pairs avec <code>continue</code>.",
+  "h": "Première : <code>if (i % n === 0) break;</code>. Deuxième : <code>if (i % 2 === 0) continue;</code> avant l’addition."
+ },
+ "scope": {
+  "l": "<p>Une variable <code>let</code> ou <code>const</code> ne vit que dans les <code>{ }</code> les plus proches : c’est sa <b>portée</b>. L’intérieur voit l’extérieur, pas l’inverse.</p><p>Pour garder une valeur après un bloc, créez la variable <b>avant</b>. L’ancien <code>var</code> ignore les blocs : sachez le lire, ne l’écrivez pas.</p>",
+  "q": "Les deux fonctions échouent à cause de la portée. <code>rate(depth)</code> renvoie <code>\"deep\"</code> au-delà de 200, sinon <code>\"shallow\"</code>. <code>addUp(max)</code> renvoie 1 + 2 + … + max.",
+  "h": "Écrivez <code>let word;</code> au-dessus du <code>if</code> et retirez <code>let</code> à l’intérieur. Dans <code>addUp</code>, la boucle crée un second <code>sum</code>."
+ },
+ "nested": {
+  "l": "<p>Une boucle peut en contenir une autre. La boucle intérieure fait <b>tous</b> ses tours à chaque tour extérieur : pratique pour des lignes et des colonnes.</p><p><code>\"\\n\"</code> dans un texte commence une nouvelle ligne.</p>",
+  "q": "Écrivez <code>net(rows, cols)</code>, qui renvoie ce nombre de lignes de <code>#</code>, chacune finie par <code>\"\\n\"</code>. Puis <code>stairs(n)</code> : un <code>#</code> en ligne 1, deux en ligne 2, jusqu’à n.",
+  "h": "La boucle intérieure ajoute <code>\"#\"</code> ; après elle, ajoutez <code>\"\\n\"</code>. Dans <code>stairs</code>, elle va jusqu’à <code>row</code>."
+ }
+}

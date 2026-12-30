@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Safety rule: this page may only use its own files. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chercheur de poissons</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <h1>Chercheur de poissons</h1>
+  <label for="word">Nom d’un poisson</label>
+  <input id="word">
+  <button id="go">Chercher</button>
+  <p id="status">Chargement…</p>
+  <ul id="list"></ul>
+</body>
+</html>

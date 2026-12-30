@@ -1,0 +1,412 @@
+{
+ "arrays": {
+  "l": "<p>Un <b>tableau</b> (array) est une liste ordonnée entre crochets. Le compte commence à <b>0</b> : le premier élément est <code>list[0]</code>.</p><p><code>list.length</code> est le nombre d’éléments. <code>list.push(x)</code> en ajoute un à la fin.</p>",
+  "q": "Ajoutez <code>\"map\"</code> au sac. Créez <code>first</code>, le premier élément, et <code>last</code>, le dernier.",
+  "h": "La dernière place est toujours <code>bag.length - 1</code>. Ajoutez avant de lire."
+ },
+ "forof": {
+  "l": "<p><code>for (const item of list)</code> passe chaque élément l’un après l’autre. On crée souvent une variable avant la boucle, on la met à jour à chaque tour, puis on la renvoie à la fin.</p>",
+  "q": "Écrivez <code>total(list)</code>, qui additionne tous les nombres, et <code>biggest(list)</code>, qui renvoie le plus grand nombre.",
+  "h": "Pour <code>biggest</code>, commencez par <code>let best = list[0];</code> et remplacez-le quand vous rencontrez un nombre plus grand. Partir de 0 échoue quand tous les nombres sont négatifs."
+ },
+ "objects": {
+  "l": "<p>Un <b>objet</b> regroupe des informations sur une chose. Chaque information a un nom (une <b>clé</b>) et une valeur. On les lit et on les change avec un point.</p><p>Un objet <code>const</code> peut voir son contenu changer. <code>const</code> interdit seulement de donner le nom à autre chose.</p>",
+  "q": "Créez un objet <code>ship</code> avec le nom <code>\"Pearl\"</code>, la profondeur <code>300</code> et crew, un tableau de <code>\"Mira\"</code> et <code>\"Sam\"</code>. En dessous, changez depth à 450 et ajoutez speed 12.",
+  "h": "Mettez une virgule après chaque information. La ligne crew est <code>crew: [\"Mira\", \"Sam\"]</code>. Les changements viennent après le <code>};</code> final."
+ },
+ "records": {
+  "l": "<p>Les vraies données sont souvent un tableau d’objets : utilisateurs, produits, messages. Parcourez le tableau et lisez chaque objet avec un point.</p>",
+  "q": "Chaque élément ressemble à <code>{ name: \"anchor\", weight: 90 }</code>. Écrivez <code>heaviest(items)</code>, qui renvoie le <b>nom</b> de l’élément le plus lourd. Renvoyez <code>null</code> si la liste est vide.",
+  "h": "Gardez l’élément complet, pas seulement son poids. À la fin, renvoyez <code>best.name</code>."
+ },
+ "counting": {
+  "l": "<p>Utilisez des crochets quand la clé est dans une variable : <code>counts[item]</code>. Un point chercherait une clé appelée vraiment « item ».</p><p>Une clé absente donne <code>undefined</code>. <code>value || 0</code> donne 0 dans ce cas.</p>",
+  "q": "Écrivez <code>countItems(list)</code>. Il renvoie un objet avec le nombre de fois que chaque élément apparaît. <code>[\"coin\", \"cup\", \"coin\"]</code> donne <code>{ coin: 2, cup: 1 }</code>.",
+  "h": "Dans une boucle : <code>counts[item] = (counts[item] || 0) + 1;</code>"
+ },
+ "bug-arrays": {
+  "l": "<p>Ces fonctions marchent pour certaines listes et échouent pour d’autres. C’est le pire genre de bug. Regardez quels tests échouent, et demandez-vous ce que ces listes ont de particulier.</p>",
+  "q": "Réparez les deux. <code>coldest(temps)</code> renvoie le nombre le plus bas. <code>lastName(crew)</code> renvoie le <code>name</code> de la dernière personne, ou <code>null</code> pour une liste vide.",
+  "h": "Si tous les nombres sont au-dessus de 0, <code>low</code> ne change jamais. Commencez par <code>temps[0]</code>. Le dernier indice est <code>length - 1</code>."
+ },
+ "try-arrays": {
+  "l": "<p>Pas d’exemple. Vous avez compté le trésor dans le niveau boss. Allez un pas plus loin.</p>",
+  "q": "Écrivez <code>winner(votes)</code>. Il prend une liste de noms, comme <code>[\"Sam\", \"Mira\", \"Sam\"]</code>, et renvoie un objet avec le nom qui apparaît le plus et son nombre de voix : <code>{ name: \"Sam\", votes: 2 }</code>. Si deux noms sont à égalité, celui qui a atteint ce nombre en premier gagne.",
+  "h": "Gardez un objet de comptes et un objet <code>best</code>. Après chaque vote, si le nouveau compte dépasse <code>best.votes</code>, changez <code>best</code>."
+ },
+ "listtools": {
+  "l": "<p><code>push</code> ajoute à la fin et <code>pop</code> retire le dernier élément. <code>unshift</code> ajoute au début et <code>shift</code> retire le premier. <code>pop</code> et <code>shift</code> renvoient l’élément retiré.</p><p><code>includes(item)</code> dit si un élément est là. <code>indexOf(item)</code> donne sa place, ou -1.</p>",
+  "q": "Une file de plongeurs attend. Retirez le premier dans <code>diver</code>. Retirez le dernier dans <code>last</code>. Mettez <code>\"Zed\"</code> au début. Créez <code>place</code>, l’indice de <code>\"Noor\"</code>.",
+  "h": "<code>const diver = line.shift();</code> Puis <code>pop</code>, <code>unshift</code> et <code>indexOf</code>, dans cet ordre."
+ },
+ "cutting": {
+  "l": "<p><code>slice(start, end)</code> <b>copie</b> une partie et laisse la liste tranquille. <code>splice(start, howMany)</code> <b>retire</b> une partie de la liste elle-même. Les noms se ressemblent : attention.</p><p><code>join(\", \")</code> fait un texte d’une liste. <code>split(\", \")</code> fait une liste d’un texte.</p>",
+  "q": "Écrivez <code>middle(list)</code> : une copie sans le premier et le dernier élément. Écrivez <code>removeAt(list, i)</code> : retirez l’élément de la place i de la liste elle-même, puis renvoyez la liste. Écrivez <code>initials(name)</code> : <code>\"Mira Al Noor\"</code> donne <code>\"MAN\"</code>.",
+  "h": "<code>list.slice(1, list.length - 1)</code>. Pour la dernière, parcourez <code>name.split(\" \")</code> et ajoutez <code>word[0]</code>."
+ },
+ "methods": {
+  "l": "<p>Une fonction dans un objet est une <b>méthode</b>. Vous en avez utilisé beaucoup, comme <code>list.push()</code>. Dans une méthode, <code>this</code> est l’objet qui précède le point.</p>",
+  "q": "Terminez <code>tank</code>. <code>use(litres)</code> retire litres de <code>air</code>. <code>isLow()</code> renvoie true quand air est sous 50. <code>label()</code> renvoie un texte comme <code>Tank A: 200 l</code>.",
+  "h": "Mettez une virgule après chaque méthode. Écrivez toujours <code>this.air</code>, pas seulement <code>air</code>."
+ },
+ "objkeys": {
+  "l": "<p><code>Object.keys(o)</code> donne la liste des noms d’un objet. <code>Object.values(o)</code> donne les valeurs. <code>Object.entries(o)</code> donne des paires des deux. <code>const [name, age] = pair</code> sort les deux parties d’une paire.</p><p><code>\"name\" in o</code> dit si une clé existe, et <code>delete o.name</code> la retire.</p>",
+  "q": "Une boutique ressemble à <code>{ rope: 5, map: 12 }</code>. Écrivez <code>totalPrice(shop)</code>, la somme de tous les prix. Écrivez <code>cheapNames(shop, max)</code>, la liste des noms qui coûtent <code>max</code> ou moins.",
+  "h": "Parcourez <code>Object.values(shop)</code> dans la première, et <code>const [name, price] of Object.entries(shop)</code> dans la seconde."
+ },
+ "safe": {
+  "l": "<p>Lire une partie de <code>undefined</code> arrête le programme. <code>?.</code> s’arrête doucement et donne <code>undefined</code>.</p><p><code>??</code> donne un second choix quand la valeur est <code>null</code> ou <code>undefined</code>. L’ancien <code>||</code> remplace aussi 0 et le texte vide, ce qui est souvent un bug.</p>",
+  "q": "Écrivez <code>cityOf(user)</code> : renvoyez <code>user.address.city</code>, ou <code>\"no city\"</code> quand une partie manque. Écrivez <code>volume(settings)</code> : renvoyez <code>settings.volume</code>, ou 5 quand il manque. Un volume de 0 doit rester 0.",
+  "h": "<code>user?.address?.city ?? \"no city\"</code>"
+ },
+ "copies": {
+  "l": "<p>Une variable ne contient pas un objet. Elle contient le <b>chemin vers</b> l’objet. Donc <code>const b = a</code> ne fait pas une copie. Les deux noms mènent à la même boîte, et un changement par l’un se voit dans l’autre.</p><p>Cela veut aussi dire que <code>{} === {}</code> est faux : ce sont deux boîtes. <code>structuredClone(value)</code> fait une copie complète, avec tout ce qu’elle contient.</p>",
+  "q": "<code>paint(ship, color)</code> et <code>addCrew(ship, name)</code> changent le vaisseau qu’on leur donne. Réparez les deux. Elles doivent renvoyer une <b>copie</b> modifiée et laisser l’ancien vaisseau, et sa liste crew, tranquilles.",
+  "h": "Une seule chose doit changer dans chaque fonction : <code>const copy = structuredClone(ship);</code>"
+ },
+ "mapping": {
+  "l": "<p><code>list.map(fn)</code> fait un <b>nouveau tableau</b> en lançant une fonction sur chaque élément. L’ancien tableau reste pareil.</p>",
+  "q": "Écrivez <code>doubled(nums)</code>, qui double chaque nombre, et <code>names(fish)</code>, qui prend des objets comme <code>{ name: \"Finn\" }</code> et renvoie seulement les noms.",
+  "h": "<code>names</code> est <code>fish =&gt; fish.map(f =&gt; f.name)</code>."
+ },
+ "filter": {
+  "l": "<p><code>filter</code> garde chaque élément dont le test est vrai. <code>find</code> renvoie le <b>premier</b> résultat, ou <code>undefined</code> quand il n’y en a pas.</p>",
+  "q": "Les poissons ressemblent à <code>{ name, depth }</code>. Écrivez <code>deepOnes(fish)</code>, qui garde ceux dont la profondeur dépasse 500, et <code>findFish(fish, name)</code>, qui renvoie le poisson de ce nom.",
+  "h": "<code>const findFish = (fish, name) =&gt; fish.find(f =&gt; f.name === name);</code>"
+ },
+ "reduce": {
+  "l": "<p><code>reduce</code> transforme une liste en une valeur. Votre fonction reçoit le résultat en cours et l’élément suivant, et renvoie le nouveau résultat. Le dernier argument est la valeur de départ.</p>",
+  "q": "Écrivez <code>sum(nums)</code> avec reduce. Puis écrivez <code>totalWeight(items)</code>, où chaque élément est <code>{ weight, count }</code> et compte pour weight fois count.",
+  "h": "Commencez les deux par 0. Dans la seconde, ajoutez <code>item.weight * item.count</code> au résultat en cours."
+ },
+ "spread": {
+  "l": "<p>Le <b>déballage</b> sort des valeurs : <code>const { name } = fish</code>. Il marche aussi dans les paramètres.</p><p>Le <b>spread</b> <code>...</code> copie tout d’un tableau ou d’un objet dans un nouveau. Copier est plus sûr que de modifier des données que d’autres code utilisent aussi.</p>",
+  "q": "Écrivez <code>describe({ name, depth })</code>, qui renvoie un texte comme <code>Luna at 300 m</code>. Écrivez <code>upgrade(ship)</code>, qui renvoie une <b>copie</b> avec <code>lights: true</code>. Écrivez <code>join(a, b)</code>, qui renvoie un nouveau tableau à partir de deux.",
+  "h": "Une flèche qui renvoie un objet a besoin de parenthèses : <code>ship =&gt; ({ ...ship, lights: true })</code>"
+ },
+ "pipeline": {
+  "l": "<p>Comme ces méthodes renvoient des tableaux, on peut les <b>enchaîner</b>. <code>sort((a, b) =&gt; b - a)</code> met les grands nombres en premier. <code>slice(0, 3)</code> prend les trois premiers.</p><p>Attention : <code>sort</code> change le tableau sur lequel on l’appelle. Après <code>filter</code>, on a déjà un nouveau tableau : c’est donc sans risque.</p>",
+  "q": "Les poissons ressemblent à <code>{ name, weight, edible }</code>. Écrivez <code>topCatch(fish)</code> : gardez ceux qui sont comestibles, mettez les plus lourds en premier, et renvoyez les <b>noms</b> des 3 premiers.",
+  "h": "L’ordre est filter, sort, slice, map. Le tri compare <code>b.weight - a.weight</code>."
+ },
+ "bug-modern": {
+  "l": "<p>Un code court peut cacher de petites erreurs. Une fonction fléchée avec accolades a besoin de <code>return</code>, et <code>sort</code> change la liste sur laquelle il travaille.</p>",
+  "q": "Réparez les trois. <code>labels(fish)</code> renvoie les noms en majuscules. <code>top(nums)</code> renvoie le plus grand nombre et ne doit pas changer <code>nums</code>. <code>count(lists)</code> additionne les longueurs de toutes les listes.",
+  "h": "Retirez les accolades dans la première. Dans la seconde, triez une copie : <code>[...nums]</code>. Dans la troisième, <code>reduce</code> a besoin d’une valeur de départ 0."
+ },
+ "try-modern": {
+  "l": "<p>Pas d’exemple. C’est un travail très courant dans les vraies applications : mettre des éléments en groupes.</p>",
+  "q": "Écrivez <code>groupBy(list, key)</code>. Il renvoie un objet avec une liste pour chaque valeur de cette clé. <code>groupBy(fish, \"color\")</code> donne <code>{ red: [ … ], blue: [ … ] }</code>. Puis écrivez <code>average(list, key)</code>, la moyenne des nombres sous cette clé, ou 0 pour une liste vide.",
+  "h": "Utilisez <code>item[key]</code> pour lire la valeur. Pour chaque élément, <code>groups[value] = [...(groups[value] || []), item]</code>."
+ },
+ "sorting": {
+  "l": "<p><code>sort()</code> seul classe les valeurs par ordre <b>alphabétique</b>, donc 10 passe avant 9. Donnez-lui une fonction qui compare deux éléments. Un résultat sous 0 met <code>a</code> en premier, au-dessus de 0 met <code>b</code> en premier.</p><p>Pour du texte, utilisez <code>a.localeCompare(b)</code>. <code>sort</code> change la liste. <code>toSorted</code> donne une copie triée.</p>",
+  "q": "Écrivez <code>smallFirst(nums)</code>, une copie triée qui laisse <code>nums</code> tranquille. Écrivez <code>byName(fish)</code>, une copie d’une liste de <code>{ name, depth }</code>, triée par nom.",
+  "h": "<code>nums.toSorted((a, b) =&gt; a - b)</code>. Pour les noms, comparez <code>a.name.localeCompare(b.name)</code>."
+ },
+ "someevery": {
+  "l": "<p><code>some</code> est vrai quand <b>au moins un</b> élément passe. <code>every</code> est vrai quand <b>tous</b> passent. <code>findIndex</code> donne la place du premier résultat, ou -1.</p><p><code>flat()</code> ouvre les listes dans une liste. <code>flatMap</code> fait <code>map</code> puis <code>flat</code>. <code>forEach</code> lance une fonction pour chaque élément et ne renvoie rien.</p>",
+  "q": "Les bateaux ressemblent à <code>{ safe: true, crew: [\"Mira\"] }</code>. Écrivez <code>allSafe(boats)</code>, <code>anyEmpty(boats)</code> (vrai si un bateau n’a pas d’équipage) et <code>everyone(boats)</code> (une liste avec tous les noms d’équipage).",
+  "h": "Utilisez <code>every</code>, puis <code>some</code> avec <code>boat.crew.length === 0</code>, puis <code>flatMap</code>."
+ },
+ "rest": {
+  "l": "<p>Trois points dans les paramètres rassemblent toutes les valeurs dans un tableau. C’est un <b>paramètre rest</b>, et il doit être le dernier.</p><p>Une fonction que vous donnez à une autre fonction est un <b>callback</b>. Vous le faites déjà avec <code>map</code>. Maintenant, écrivez une fonction qui en reçoit un.</p>",
+  "q": "Écrivez <code>sumAll(...nums)</code>, qui additionne n’importe quel nombre de valeurs. Écrivez <code>repeat(times, fn)</code>, qui appelle <code>fn</code> autant de fois avec 1, 2, 3… et renvoie une liste des réponses.",
+  "h": "<code>nums</code> est un tableau normal : vous pouvez utiliser <code>reduce</code> ou une boucle. Dans <code>repeat</code>, écrivez <code>answers.push(fn(i))</code>."
+ },
+ "json": {
+  "l": "<p>Les fichiers et internet ne transportent que du texte. <b>JSON</b> est la façon standard d’écrire des objets en texte. <code>JSON.stringify(value)</code> fait le texte, et <code>JSON.parse(text)</code> le retransforme en valeurs.</p><p>En JSON, les clés ont toujours des guillemets doubles. Les fonctions et <code>undefined</code> sont retirés. Un texte invalide fait que <code>JSON.parse</code> lance une erreur. Vous apprendrez à attraper les erreurs dans une zone plus loin.</p>",
+  "q": "Écrivez <code>save(game)</code>, qui renvoie le jeu en texte JSON. Écrivez <code>levelUp(text)</code>, qui prend un texte JSON comme <code>{\"level\":3}</code>, ajoute 1 au niveau et renvoie du texte JSON.",
+  "h": "Dans <code>levelUp</code>, parsez d’abord, changez <code>game.level</code>, puis stringifiez."
+ },
+ "regex": {
+  "l": "<p>Une <b>expression régulière</b> est un motif pour du texte, écrit entre barres obliques. <code>\\\\d</code> est un chiffre, <code>\\\\w</code> est une lettre, un chiffre ou _, et <code>[a-z]</code> est une minuscule. <code>+</code> veut dire un ou plus, et <code>{3}</code> veut dire exactement trois.</p><p><code>^</code> est le début du texte et <code>$</code> la fin. La lettre <code>g</code> après le motif trouve tous les résultats, et <code>i</code> ignore les majuscules.</p>",
+  "q": "Écrivez <code>isCode(text)</code>, vrai pour exactement deux majuscules puis trois chiffres, comme <code>AB123</code>. Écrivez <code>numbersIn(text)</code>, une liste de tous les nombres entiers du texte, en nombres. Aucun résultat donne une liste vide.",
+  "h": "Le motif est <code>/^[A-Z]{2}\\\\d{3}$/</code>. <code>match</code> donne <code>null</code> quand il ne trouve rien, alors écrivez <code>(text.match(/\\\\d+/g) ?? []).map(Number)</code>."
+ },
+ "dates": {
+  "l": "<p><code>new Date()</code> est maintenant. <code>new Date(2026, 0, 31)</code> est le 31 janvier 2026 : les mois commencent à <b>0</b>, mais les jours commencent à 1. <code>getDay()</code> donne le jour de la semaine, où 0 est dimanche.</p><p>À l’intérieur, une date est un nombre de millisecondes. Soustrayez une date à une autre pour obtenir le temps entre elles. Un jour fait <code>24 * 60 * 60 * 1000</code> millisecondes.</p>",
+  "q": "Écrivez <code>daysBetween(from, to)</code> pour des textes comme <code>\"2026-03-01\"</code>. Écrivez <code>isWeekend(date)</code>, vrai quand la date est un vendredi ou un samedi.",
+  "h": "<code>(new Date(to) - new Date(from)) / (24 * 60 * 60 * 1000)</code>. Vendredi est 5 et samedi est 6."
+ },
+ "logbook": {
+  "l": "<p>Le vrai travail ressemble souvent à ceci : prendre un texte désordonné, le transformer en bonnes données, et répondre à une question. Les parenthèses dans un motif font des <b>groupes</b>, pour que <code>match</code> puisse vous donner les parties. Le résultat complet est à 0, et le premier groupe est à 1.</p>",
+  "q": "Chaque ligne du journal ressemble à <code>2026-03-01 Mira 40m</code>. Écrivez <code>readLog(text)</code>. Il renvoie une liste de <code>{ date, name, depth }</code>, avec depth en nombre. Ignorez les lignes qui ne correspondent pas. Écrivez <code>deepest(text)</code>, le nom de la plongée la plus profonde.",
+  "h": "Utilisez <code>line.match(/^(\\\\S+) (\\\\w+) (\\\\d+)m$/)</code>, où <code>\\\\S</code> est tout sauf un espace. Si c’est null, <code>continue</code>. Ensuite <code>deepest</code> peut trier les plongées."
+ },
+ "select": {
+  "l": "<p>Une page web est un arbre d’<b>éléments</b>. En JavaScript, vous y arrivez par <code>document</code>, et cet arbre s’appelle le <b>DOM</b>.</p><p><code>document.querySelector(\"#title\")</code> trouve un élément. <code>#</code> veut dire id, <code>.</code> veut dire classe, et un mot simple veut dire nom de balise. Ensuite, changez <code>textContent</code> pour modifier son texte.</p>",
+  "q": "La page a <code>&lt;h2 id=\"title\"&gt;</code> et <code>&lt;p id=\"status\"&gt;</code>. Mettez le titre à <code>Systems online</code> et le statut à <code>Depth 640 m</code>.",
+  "h": "<code>title.textContent = \"Systems online\";</code> Puis faites de même pour <code>#status</code>."
+ },
+ "classes": {
+  "l": "<p>Les classes CSS décident de l’apparence. JavaScript les ajoute et les retire avec <code>classList.add</code>, <code>classList.remove</code> et <code>classList.toggle</code>.</p><p><code>querySelectorAll</code> trouve <b>tous</b> les résultats, et on peut les parcourir en boucle.</p>",
+  "q": "Ajoutez la classe <code>on</code> à chaque élément qui a la classe <code>lamp</code>. Retirez la classe <code>broken</code> de <code>#pump</code>.",
+  "h": "Bouclez avec <code>for (const lamp of document.querySelectorAll(\".lamp\"))</code>."
+ },
+ "create": {
+  "l": "<p>Créez un nouvel élément en trois étapes : le <b>créer</b>, le <b>remplir</b>, l’<b>ajouter</b> à la page. Dans une boucle, cela transforme des données en page. Toutes les applications web font ça.</p>",
+  "q": "Ajoutez un <code>&lt;li&gt;</code> à <code>&lt;ul id=\"crew\"&gt;</code> pour chaque nom du tableau, dans l’ordre.",
+  "h": "Dans la boucle, créez un nouveau <code>li</code> à chaque fois. Un seul <code>li</code> créé avant la boucle ne ferait que se déplacer."
+ },
+ "events": {
+  "l": "<p>Un <b>événement</b> est une chose qui arrive, comme un clic. <code>addEventListener</code> prend le nom de l’événement et une fonction à lancer à chaque fois.</p><p>Passez la fonction elle-même. Ne l’appelez pas. Le navigateur l’appellera plus tard.</p>",
+  "q": "Chaque clic sur <code>#dive</code> ajoute 10 à la profondeur et l’affiche dans <code>#depth</code> sous forme de texte comme <code>10 m</code>. Les tests cliquent sur le bouton pour vous.",
+  "h": "Dans l’écouteur, écrivez <code>depth += 10;</code> puis <code>label.textContent = `${depth} m`;</code>"
+ },
+ "todo": {
+  "l": "<p>Presque toute application est cette boucle : lire ce que la personne a tapé, changer la page, et se préparer pour la suite.</p><p><code>input.value</code> est le texte tapé. Vous pouvez le lire et le modifier. <code>text.trim()</code> retire les espaces des deux bouts.</p>",
+  "q": "Quand on clique sur <code>#add</code>, ajoutez un <code>&lt;li&gt;</code> avec le texte de <code>#item</code> à <code>#list</code>, puis videz le champ. Ne faites rien si le champ est vide ou ne contient que des espaces.",
+  "h": "Lisez et trimmez la valeur, sortez tout de suite si elle est vide, puis créez, remplissez et ajoutez le <code>li</code>. Enfin, mettez <code>input.value = \"\"</code>."
+ },
+ "bug-web": {
+  "l": "<p>Quand un bouton ne fait rien, vérifiez trois choses. Avez-vous trouvé le bon élément ? Avez-vous écouté le bon événement ? Avez-vous donné une fonction, sans l’appeler ?</p>",
+  "q": "Chaque clic sur <code>#lamp</code> doit allumer ou éteindre la classe <code>on</code> de <code>#light</code>, et ajouter 1 au nombre dans <code>#count</code>. Trouvez les trois erreurs.",
+  "h": "Un id a besoin de <code>#</code>. <code>press()</code> lance la fonction tout de suite : écrivez <code>press</code>. Pour allumer <b>et</b> éteindre, utilisez <code>toggle</code>."
+ },
+ "try-web": {
+  "l": "<p>Pas d’exemple. Voyez la page comme une image de vos données : changez les données, puis redessinez la page.</p>",
+  "q": "<code>#plus</code> ajoute 1 corde et <code>#minus</code> en retire 1, sans jamais descendre sous 0. <code>#amount</code> montre le nombre, et <code>#price</code> montre le prix, comme <code>24 coins</code>. Une corde coûte 8 coins. Quand il y a 3 cordes ou plus, <code>#price</code> porte la classe <code>on</code>.",
+  "h": "Écrivez une fonction <code>draw()</code> qui règle les trois choses à partir de <code>amount</code>. <code>classList.toggle(\"on\", amount &gt;= 3)</code> ajoute ou retire la classe."
+ },
+ "attributes": {
+  "l": "<p>Les éléments ont des réglages appelés <b>attributs</b>, comme <code>href</code>, <code>alt</code> ou <code>type</code>. Changez-les avec <code>setAttribute(name, value)</code> et lisez-les avec <code>getAttribute(name)</code>.</p><p>Vos propres réglages commencent par <code>data-</code>. Vous lisez <code>data-depth</code> par <code>el.dataset.depth</code>, et c’est toujours du texte. Pour un changement de style rapide, utilisez <code>el.style.color = \"red\"</code>, mais une classe est souvent mieux.</p>",
+  "q": "Mettez l’attribut <code>href</code> de <code>#link</code> à <code>map.html</code>. Chaque <code>.buoy</code> a <code>data-depth</code>. Mettez le texte de chacun à sa profondeur, comme <code>40 m</code>. Si la profondeur dépasse 100, ajoutez aussi la classe <code>on</code>.",
+  "h": "Bouclez sur <code>document.querySelectorAll(\".buoy\")</code>. Utilisez <code>Number(buoy.dataset.depth)</code> pour comparer."
+ },
+ "eventobj": {
+  "l": "<p>Le navigateur donne à votre fonction un <b>objet événement</b> avec les détails. <code>event.key</code> est la touche pressée, comme <code>\"a\"</code>, <code>\"Enter\"</code> ou <code>\"ArrowUp\"</code>. <code>event.target</code> est l’élément où c’est arrivé.</p><p>Les noms d’événements utiles sont <code>click</code>, <code>keydown</code>, <code>input</code> (le texte d’un champ a changé) et <code>submit</code>.</p>",
+  "q": "Écoutez <code>keydown</code> sur <code>document.body</code>. <code>ArrowDown</code> ajoute 1 à la profondeur et <code>ArrowUp</code> en retire 1, sans jamais descendre sous 0. Affichez la profondeur dans <code>#depth</code> sous forme de nombre.",
+  "h": "Vérifiez <code>event.key === \"ArrowDown\"</code> et <code>event.key === \"ArrowUp\" &amp;&amp; depth &gt; 0</code>. Puis mettez <code>label.textContent</code>."
+ },
+ "delegation": {
+  "l": "<p>Un événement part de l’élément cliqué, puis monte vers son parent, et le parent de celui-ci. C’est ce qu’on appelle la <b>propagation</b> (bubbling).</p><p>Donc un seul écouteur sur une liste peut gérer les clics sur tous ses éléments, même ceux ajoutés plus tard. <code>event.target.closest(\"li\")</code> trouve l’élément cliqué, ou <code>null</code>. Cette astuce s’appelle la <b>délégation d’événements</b>.</p>",
+  "q": "Ajoutez <b>un seul</b> écouteur de clic à <code>#crew</code>. Un clic sur un <code>&lt;li&gt;</code> ajoute ou retire sa classe <code>on</code>. Il doit aussi marcher pour les noms ajoutés plus tard.",
+  "h": "Dans l’écouteur : <code>const item = event.target.closest(\"li\");</code> Sortez s’il est null. Puis <code>item.classList.toggle(\"on\")</code>."
+ },
+ "forms": {
+  "l": "<p>Un <b>formulaire</b> envoie un événement <code>submit</code> quand on presse son bouton ou la touche Entrée. Le navigateur veut ensuite charger une nouvelle page. <code>event.preventDefault()</code> arrête ça, pour que votre code puisse travailler avec les valeurs.</p><p>Vérifiez toujours ce que les gens ont tapé, et dites-leur gentiment quoi corriger.</p>",
+  "q": "Quand on envoie <code>#join</code>, arrêtez le chargement de la page. Si le nom dans <code>#name</code> a moins de 2 lettres (sans les espaces autour), <code>#message</code> dit <code>Please type your name</code>. Sinon, il dit <code>Welcome, Mira!</code> avec le nom tapé.",
+  "h": "Écoutez <code>\"submit\"</code> sur le formulaire, pas un clic. Trimmez la valeur d’abord, puis vérifiez <code>name.length &lt; 2</code>."
+ },
+ "timers": {
+  "l": "<p><code>setTimeout(fn, ms)</code> lance une fonction <b>une fois</b>, plus tard. <code>setInterval(fn, ms)</code> la lance <b>encore et encore</b>. 1000 ms font une seconde.</p><p>Les deux renvoient un id. Utilisez-le pour les arrêter : <code>clearTimeout(id)</code> ou <code>clearInterval(id)</code>. Un minuteur qu’on n’arrête jamais continue de tourner, et c’est un bug courant.</p>",
+  "q": "Écrivez <code>countdown(from, ms)</code>. Il affiche <code>from</code> dans <code>#clock</code> tout de suite. Puis, toutes les <code>ms</code> millisecondes, il affiche un de moins. À 0, il affiche <code>Dive!</code> et arrête le minuteur.",
+  "h": "Dans <code>setInterval</code>, retirez 1 à <code>left</code>. S’il vaut 0, affichez <code>Dive!</code> et appelez <code>clearInterval(id)</code>. Sinon, affichez <code>left</code>."
+ },
+ "storage": {
+  "l": "<p>Les variables disparaissent quand la page se ferme. <code>localStorage</code> garde de petits bouts de texte dans le navigateur. Ce jeu enregistre votre progression là.</p><p>Il a <code>setItem(name, text)</code>, <code>getItem(name)</code>, qui donne <code>null</code> quand rien n’est enregistré, et <code>removeItem(name)</code>. Il ne garde que du texte : utilisez JSON pour les listes et les objets. Ne mettez jamais de mots de passe dedans.</p><p>Dans ce niveau, <code>localStorage</code> est une copie d’entraînement.</p>",
+  "q": "Écrivez <code>loadNotes()</code>, qui renvoie la liste enregistrée dans <code>\"notes\"</code>, ou une liste vide. Écrivez <code>addNote(text)</code>, qui ajoute le texte à la liste enregistrée puis appelle <code>draw()</code>. Écrivez <code>draw()</code>, qui affiche chaque note enregistrée comme un <code>&lt;li&gt;</code> dans <code>#list</code>.",
+  "h": "<code>JSON.parse(localStorage.getItem(\"notes\")) ?? []</code> marche, car parse de <code>null</code> donne <code>null</code>. Dans <code>draw</code>, videz d’abord la liste avec <code>list.textContent = \"\"</code>."
+ },
+ "closures": {
+  "l": "<p>Une fonction se souvient des variables autour du lieu où elle a été <b>créée</b>, même après la fin de la fonction extérieure. C’est une <b>fermeture</b> (closure).</p><p>Elle donne une mémoire privée : rien à l’extérieur ne peut toucher la variable.</p>",
+  "q": "Écrivez <code>makeCounter()</code>. Il renvoie une fonction. Chaque appel à cette fonction renvoie le nombre suivant : 1, 2, 3… Deux compteurs ne doivent pas partager leur nombre.",
+  "h": "Mettez <code>let count = 0;</code> dans <code>makeCounter</code>, et renvoyez une fonction fléchée qui ajoute 1 et le renvoie."
+ },
+ "class": {
+  "l": "<p>Une <b>classe</b> est un plan pour fabriquer des objets. <code>constructor</code> s’exécute quand on écrit <code>new</code>. <code>this</code> est l’objet utilisé.</p>",
+  "q": "Écrivez une classe <code>Submarine</code>. Elle prend un nom et commence à la profondeur 0. <code>dive(metres)</code> descend plus bas. <code>surface()</code> revient à 0.",
+  "h": "Utilisez <code>this.depth</code> partout. Un simple <code>depth</code> serait une autre variable."
+ },
+ "extends": {
+  "l": "<p><code>extends</code> fait une classe qui a tout d’une autre classe, et plus encore. <code>super(...)</code> lance le constructeur du parent et doit venir avant d’utiliser <code>this</code>.</p><p><code>super.method()</code> lance la version parent d’une méthode.</p>",
+  "q": "<code>Vehicle</code> est donné. Écrivez <code>Drone</code>, qui l’étend. Son constructeur prend <code>name</code> et <code>battery</code>. Son <code>info()</code> renvoie le texte du parent plus la batterie, comme <code>Bee ready, 80% battery</code>.",
+  "h": "Dans le constructeur, appelez <code>super(name)</code> d’abord. Dans <code>info</code>, renvoyez <code>`${super.info()}, ${this.battery}% battery`</code>."
+ },
+ "errors": {
+  "l": "<p><code>throw new Error(\"message\")</code> arrête le code et signale un problème. <code>try</code> lance du code risqué, et <code>catch</code> ne s’exécute que si quelque chose a été lancé.</p><p><code>Number(\"12\")</code> transforme du texte en nombre. S’il ne peut pas, il donne <code>NaN</code>. Testez cela avec <code>Number.isNaN(x)</code>.</p>",
+  "q": "Écrivez <code>parseDepth(text)</code>. Il renvoie le nombre, ou lance une Error avec le message <code>Bad depth</code> si le texte n’est pas un nombre. Écrivez <code>safeDepth(text)</code>, qui l’appelle et renvoie 0 s’il lance une erreur.",
+  "h": "Dans <code>safeDepth</code> : <code>try { return parseDepth(text); } catch { return 0; }</code>"
+ },
+ "private": {
+  "l": "<p>Un champ dont le nom commence par <code>#</code> est <b>privé</b> : seul le code dans la classe peut l’utiliser. Un <b>getter</b>, écrit avec <code>get</code>, laisse les autres lire une valeur sans parenthèses.</p>",
+  "q": "Écrivez <code>Tank</code>. Il prend les litres de départ et les garde dans <code>#air</code>, privé. Ajoutez un getter <code>air</code>. <code>breathe(n)</code> retire n, mais lance une Error <code>Out of air</code> et ne change rien s’il n’y en a pas assez. <code>refill(n)</code> ajoute n et renvoie <code>this</code>, pour enchaîner les appels.",
+  "h": "Dans <code>breathe</code>, vérifiez <code>n &gt; this.#air</code> et lancez l’erreur avant de soustraire. Terminez <code>refill</code> par <code>return this;</code>"
+ },
+ "bug-classes": {
+  "l": "<p>La plupart des erreurs dans les classes viennent d’un <code>this</code> manquant ou d’un <code>super</code> manquant. Lisez bien les messages d’erreur. Ils sont très précis ici.</p>",
+  "q": "Réparez les classes. Un <code>Robot</code> a un nom et une liste de tâches. <code>add(job)</code> ajoute une tâche. Deux robots ne doivent pas partager leur liste. <code>Welder</code> est un Robot qui commence avec la tâche <code>\"weld\"</code>.",
+  "h": "Écrivez <code>this.name = name</code>. Créez une nouvelle liste dans le constructeur : <code>this.jobs = []</code>. Dans <code>Welder</code>, appelez <code>super(name)</code> avant d’utiliser <code>this</code>."
+ },
+ "try-classes": {
+  "l": "<p>Pas d’exemple. Une <b>file d’attente</b> (queue) est une ligne de personnes : le premier entré est le premier sorti. Vous allez en écrire une que personne ne peut casser de l’extérieur.</p>",
+  "q": "Écrivez la classe <code>Queue</code>. Les éléments sont privés. <code>add(item)</code> met un élément à la fin et renvoie <code>this</code>. <code>next()</code> retire et renvoie le premier élément, et lance une Error <code>Nobody is waiting</code> quand elle est vide. Un getter <code>size</code> donne le nombre d’éléments.",
+  "h": "Utilisez <code>#items = []</code>. La méthode de tableau <code>shift()</code> retire et renvoie le premier élément. Vérifiez la longueur avant de l’utiliser."
+ },
+ "this": {
+  "l": "<p><code>this</code> est décidé par <b>la façon dont une fonction est appelée</b>, pas par l’endroit où elle est écrite. Dans <code>ship.go()</code>, c’est <code>ship</code>. Si vous sortez la fonction et appelez <code>go()</code> seule, <code>this</code> est <code>undefined</code>, et le code échoue.</p><p>Les fonctions fléchées n’ont pas leur propre <code>this</code>. Elles prennent celui du autour d’elles. C’est ce qui les rend bonnes pour les callbacks dans les méthodes.</p>",
+  "q": "<code>radio</code> a deux bugs avec <code>this</code>. Réparez-les pour que <code>radio.callAll()</code> renvoie <code>[\"Pearl calls Mira\", \"Pearl calls Sam\"]</code> et que <code>radio.later()</code> renvoie une fonction qui donne <code>\"Pearl\"</code>.",
+  "h": "Changez les deux fonctions intérieures en fonctions fléchées : <code>name =&gt; …</code> et <code>() =&gt; this.ship</code>."
+ },
+ "bind": {
+  "l": "<p>Trois outils règlent <code>this</code> à la main. <code>fn.call(obj, a, b)</code> lance la fonction maintenant. <code>fn.apply(obj, [a, b])</code> fait la même chose avec une liste. <code>fn.bind(obj)</code> ne la lance pas. Il vous donne une <b>nouvelle fonction</b> qui se souvient de <code>this</code>.</p>",
+  "q": "<code>describe</code> est donné. Créez <code>first</code> en l’appelant avec <code>tuna</code> et <code>\"!\"</code>. Créez <code>describeEel</code>, une fonction qui utilise toujours <code>eel</code>. Puis écrivez <code>myBind(fn, obj)</code>, qui marche comme <code>bind</code>.",
+  "h": "<code>describe.call(tuna, \"!\")</code> et <code>describe.bind(eel)</code>. <code>myBind</code> renvoie <code>(...args) =&gt; fn.call(obj, ...args)</code>."
+ },
+ "proto": {
+  "l": "<p>Chaque objet a un lien caché vers un autre objet : son <b>prototype</b>. Quand un nom n’est pas dans l’objet, JavaScript le cherche dans le prototype, puis dans le suivant, jusqu’au bout. C’est ainsi que tout tableau connaît <code>push</code>.</p><p>Les classes sont une façon plus simple d’écrire cela. <code>Object.create(parent)</code> fait un objet vide avec <code>parent</code> comme prototype. <code>Object.hasOwn(o, \"name\")</code> ne vérifie que l’objet lui-même.</p>",
+  "q": "Créez un objet <code>diver</code> avec une méthode <code>hello()</code>, qui renvoie <code>I am</code> et <code>this.name</code>. Écrivez <code>makeDiver(name)</code>, qui renvoie un nouvel objet avec <code>diver</code> comme prototype et son propre <code>name</code>. Écrivez <code>chain(o)</code>, le nombre de prototypes au-dessus d’un objet.",
+  "h": "Dans <code>chain</code>, <code>while (p !== null)</code> : ajoutez 1, puis montez avec <code>p = Object.getPrototypeOf(p)</code>."
+ },
+ "static": {
+  "l": "<p>Un <b>setter</b>, écrit avec <code>set</code>, s’exécute quand on change une valeur. Utilisez-le pour refuser les mauvaises valeurs. Un membre <b>static</b> appartient à la classe elle-même, pas à chaque objet, comme <code>Math.max</code>.</p><p><code>x instanceof Fish</code> dit si un objet a été fabriqué par cette classe, ou par une classe qui l’étend.</p>",
+  "q": "Écrivez <code>Temp</code>. Le constructeur prend des degrés Celsius et les range dans <code>c</code>. Un getter <code>f</code> donne les Fahrenheit (<code>c * 9 / 5 + 32</code>), et un setter <code>f</code> change <code>c</code>. La méthode statique <code>Temp.fromF(f)</code> renvoie un nouvel objet Temp.",
+  "h": "Le setter fait le calcul à l’envers : <code>this.c = (value - 32) * 5 / 9</code>. <code>fromF</code> peut utiliser le même calcul avec <code>new Temp( )</code>."
+ },
+ "customerr": {
+  "l": "<p>Fabriquez vos propres types d’erreur en étendant <code>Error</code>. Alors <code>catch</code> peut gérer les problèmes qu’il connaît, et <b>relancer les autres</b>. Cacher une erreur inattendue rend les bugs très difficiles à trouver.</p><p><code>finally</code> s’exécute toujours, après une réussite comme après une erreur. Utilisez-le pour nettoyer.</p>",
+  "q": "Écrivez <code>DepthError</code>. Il prend une profondeur, a le nom <code>\"DepthError\"</code>, le message <code>Too deep: 900</code> et un <code>depth</code>. Écrivez <code>tryDive(job, log)</code> : renvoyez <code>job()</code>. Pour une DepthError, renvoyez sa profondeur. Relancez les autres erreurs. Ajoutez toujours <code>\"done\"</code> à <code>log</code>.",
+  "h": "Appelez <code>super(\"Too deep: \" + depth)</code> d’abord. Dans <code>tryDive</code>, utilisez try, catch avec <code>instanceof</code>, et finally avec <code>log.push(\"done\")</code>."
+ },
+ "freeze": {
+  "l": "<p><code>const</code> protège le nom, pas l’objet. <code>Object.freeze(o)</code> arrête tous les changements de l’objet lui-même, mais pas des objets <b>dedans</b>.</p><p>Chaque propriété a des réglages cachés. Avec <code>Object.defineProperty</code>, vous pouvez rendre une propriété en lecture seule (<code>writable: false</code>) ou la cacher des boucles (<code>enumerable: false</code>).</p>",
+  "q": "Écrivez <code>deepFreeze(o)</code>. Il gèle l’objet et tous les objets dedans, puis le renvoie. Écrivez <code>withId(o, id)</code>, qui ajoute un <code>id</code> en lecture seule que <code>Object.keys</code> ne montre pas, et renvoie l’objet.",
+  "h": "Parcourez <code>Object.values(o)</code>. Si une valeur est un objet et n’est pas null, appelez <code>deepFreeze</code> dessus. Une fonction peut s’appeler elle-même. Puis gelez <code>o</code>."
+ },
+ "wrap": {
+  "l": "<p>Un <b>décorateur</b> prend une fonction et renvoie une nouvelle fonction qui fait quelque chose en plus. L’ancienne fonction ne change pas. Cela utilise ensemble les fermetures, les paramètres rest et <code>call</code>, et les bibliothèques en usent partout.</p>",
+  "q": "Écrivez <code>limit(fn, max)</code>. La nouvelle fonction appelle <code>fn</code> au maximum <code>max</code> fois. Après, elle renvoie <code>undefined</code>. Elle doit transmettre chaque argument, garder <code>this</code>, et avoir une propriété <code>left</code> avec le nombre d’appels restants.",
+  "h": "Écrivez <code>function wrapped(...args) { }</code> et mettez <code>wrapped.left = max</code>. Les fonctions sont des objets : elles peuvent avoir des propriétés. N’utilisez pas de fonction fléchée, car elle n’a pas son propre <code>this</code>."
+ },
+ "promises": {
+  "l": "<p>Certains travaux prennent du temps, comme charger des données. Une <b>promesse</b> est un objet qui dit « la réponse viendra plus tard ». On en fait une avec <code>new Promise(resolve =&gt; …)</code> et on appelle <code>resolve(value)</code> quand la réponse est prête.</p><p><code>setTimeout(fn, ms)</code> lance une fonction après quelques millisecondes. JavaScript ne s’arrête pas pour attendre. Il continue à la ligne suivante.</p>",
+  "q": "Écrivez <code>wait(ms, value)</code>. Il renvoie une promesse qui donne <code>value</code> après <code>ms</code> millisecondes.",
+  "h": "<code>return new Promise(resolve =&gt; { … });</code> avec un <code>setTimeout</code> dedans."
+ },
+ "await": {
+  "l": "<p>Dans une fonction <code>async</code>, <code>await</code> met en pause jusqu’à ce qu’une promesse ait sa réponse. Le code se lit ensuite de haut en bas comme un code normal.</p><p>Une fonction async renvoie toujours une promesse.</p>",
+  "q": "On vous donne <code>fetchDepth(name)</code>, qui renvoie une promesse pour un nombre. Écrivez une fonction async <code>report(name)</code> qui renvoie un texte comme <code>Luna: 300 m</code>.",
+  "h": "Si vous voyez <code>[object Promise]</code> dans le texte, vous avez oublié <code>await</code>."
+ },
+ "all": {
+  "l": "<p>Attendre dans une boucle fait un travail à la fois. Si les travaux n’ont pas besoin les uns des autres, lancez-les ensemble avec <code>Promise.all</code>. Il prend un tableau de promesses et donne un tableau de réponses dans le même ordre.</p>",
+  "q": "<code>fetchDepth(name)</code> prend environ 100 ms à chaque fois. Écrivez <code>totalDepth(names)</code>, qui additionne les profondeurs de tous les noms. Quatre noms doivent prendre bien moins de 400 ms.",
+  "h": "<code>names.map(fetchDepth)</code> les lance tous et donne un tableau de promesses. Attendez le <code>Promise.all</code> de ce tableau, puis utilisez reduce."
+ },
+ "asyncerr": {
+  "l": "<p>Une promesse peut échouer. On dit qu’elle est <b>rejetée</b>. Avec <code>await</code>, un rejet agit comme une erreur lancée, donc <code>try</code> et <code>catch</code> marchent comme avant.</p><p>Il faut <code>return await</code> dans <code>try</code>. Sans <code>await</code>, la fonction se termine avant que l’échec arrive et <code>catch</code> le rate.</p>",
+  "q": "<code>fetchCargo(name)</code> rejette quand le vaisseau est inconnu. Écrivez <code>safeCargo(name)</code>, qui renvoie le cargo, ou <code>null</code> s’il échoue. Dans ce cas, affichez aussi le message de l’erreur avec <code>console.log</code>.",
+  "h": "Dans <code>catch (error)</code>, affichez <code>error.message</code>, puis renvoyez null."
+ },
+ "retry": {
+  "l": "<p>Les réseaux échouent un moment puis remarchent. Les bons programmes essaient quelques fois avant d’abandonner.</p><p>Ce boss mélange boucles, code async et erreurs. Les fonctions se passent comme des valeurs : <code>job</code> est donc une fonction que vous appelez.</p>",
+  "q": "Écrivez <code>retry(job, times)</code>. Il appelle la fonction async <code>job</code> jusqu’à ce qu’elle marche, au maximum <code>times</code> fois, et renvoie la réponse. Si chaque essai échoue, lance la <b>dernière</b> erreur.",
+  "h": "Gardez <code>let lastError;</code> hors de la boucle, enregistrez l’erreur dans <code>catch</code>, et faites <code>throw lastError;</code> après la boucle."
+ },
+ "bug-async": {
+  "l": "<p>Si vous voyez <code>[object Promise]</code> ou une liste vide, le code n’a pas attendu. Notez que <code>forEach</code> n’attend <b>pas</b> les fonctions async. Utilisez <code>for…of</code>, ou <code>map</code> avec <code>Promise.all</code>.</p>",
+  "q": "<code>getAir(name)</code> donne une promesse pour un nombre. Réparez <code>label(name)</code>, qui donne un texte comme <code>Mira: 80</code>, et <code>allAir(names)</code>, qui donne une liste avec l’air de chacun, dans l’ordre.",
+  "h": "Ajoutez <code>await</code> dans <code>label</code>. La seconde peut être <code>return Promise.all(names.map(getAir));</code> ou une boucle <code>for…of</code>."
+ },
+ "try-async": {
+  "l": "<p>Pas d’exemple, et celui-ci est difficile. Si vous lancez 500 téléchargements d’un coup, le réseau a du mal. Si vous les faites un par un, c’est lent. Les vraies applications n’en lancent que quelques-uns à la fois.</p>",
+  "q": "Écrivez <code>pool(jobs, max)</code>. <code>jobs</code> est une liste de fonctions async. Lancez-les toutes, mais jamais plus de <code>max</code> à la fois. Renvoyez une liste des réponses dans le même ordre que les jobs.",
+  "h": "Un travailleur prend le job suivant dans une boucle : <code>while (next &lt; jobs.length)</code>, enregistrez <code>const i = next++</code>, puis <code>answers[i] = await jobs[i]()</code>. Lancez <code>max</code> travailleurs et attendez-les avec <code>Promise.all</code>."
+ },
+ "recursion": {
+  "l": "<p>Une fonction <b>récursive</b> s’appelle elle-même sur une partie plus petite du problème. Elle a besoin d’un cas simple où elle s’arrête.</p><p>Cela convient aux données dans les données : dossiers, commentaires, menus. <code>Array.isArray(x)</code> dit si une valeur est un tableau.</p>",
+  "q": "Écrivez <code>sumDeep(list)</code>. La liste contient des nombres et d’autres listes, à toute profondeur. Renvoyez la somme de tous les nombres.",
+  "h": "Pour chaque élément : si c’est un tableau, ajoutez <code>sumDeep(item)</code>. Sinon, ajoutez l’élément."
+ },
+ "memo": {
+  "l": "<p>Un <code>Set</code> garde chaque valeur une seule fois. Un <code>Map</code> relie des clés à des valeurs, et une clé peut être n’importe quoi. Utilisez <code>has</code>, <code>get</code> et <code>set</code>.</p><p><b>Mémoriser</b> veut dire garder les réponses pour qu’un travail lent ne soit fait qu’une fois par entrée.</p>",
+  "q": "Écrivez <code>unique(list)</code>, qui renvoie un tableau sans répétitions. Écrivez <code>memoize(fn)</code>, qui renvoie une nouvelle version d’une fonction à un argument. Elle n’appelle <code>fn</code> qu’une fois par argument différent.",
+  "h": "Utilisez le spread pour la première : <code>[...new Set(list)]</code>. Pour la seconde, créez un <code>Map</code> dans <code>memoize</code> et renvoyez une fonction qui le vérifie avec <code>has</code>."
+ },
+ "generators": {
+  "l": "<p>Un <b>générateur</b> est une fonction qui peut se mettre en pause. Il s’écrit <code>function*</code>, et <code>yield</code> donne une valeur à la fois. La valeur suivante n’est faite que quand quelqu’un la demande : un générateur peut donc être sans fin.</p><p>Lisez-le avec <code>for…of</code>, le spread, ou <code>next().value</code>.</p>",
+  "q": "Écrivez <code>depths(step, max)</code>, qui donne step, 2×step, 3×step… jusqu’à max inclus. Écrivez <code>ids()</code>, qui donne 1, 2, 3… pour toujours.",
+  "h": "Mettez <code>yield</code> dans une boucle <code>for</code> normale. Pour <code>ids</code>, <code>while (true)</code> est sans danger car la fonction se met en pause à chaque yield."
+ },
+ "debounce": {
+  "l": "<p>Quand quelqu’un tape dans un champ de recherche, vous voulez chercher quand il <b>s’arrête</b>, pas à chaque touche. Le <b>debounce</b> enveloppe une fonction pour qu’elle parte seulement après un temps de calme.</p><p><code>setTimeout</code> renvoie un id, et <code>clearTimeout(id)</code> l’annule. <code>(...args)</code> rassemble tous les arguments, quel que soit leur nombre.</p>",
+  "q": "Écrivez <code>debounce(fn, ms)</code>. Il renvoie une fonction. Après le dernier appel et <code>ms</code> millisecondes de calme, <code>fn</code> part une fois avec les arguments de ce dernier appel.",
+  "h": "Renvoyez <code>(...args) =&gt; { … }</code>. Dedans, annulez l’ancien minuteur, puis lancez-en un nouveau qui appelle <code>fn(...args)</code>."
+ },
+ "emitter": {
+  "l": "<p>Vous avez utilisé les événements. Maintenant, construisez la machine derrière. Un <b>émetteur d’événements</b> garde une liste de fonctions pour chaque nom d’événement et les appelle toutes quand l’événement arrive.</p><p>Beaucoup de grandes bibliothèques, et des parties de Node.js, marchent comme ça. Utilisez tout ce que vous savez : classes, Map, tableaux, spread et fonctions comme valeurs.</p>",
+  "q": "Écrivez la classe <code>Emitter</code>. <code>on(name, fn)</code> ajoute un écouteur et renvoie une fonction qui le retire. <code>emit(name, ...args)</code> appelle chaque écouteur de ce nom dans l’ordre, et renvoie combien ont été appelés.",
+  "h": "Dans <code>on</code>, prenez le tableau du nom (ou créez-en un vide) et gardez <code>[...old, fn]</code>. La fonction que vous renvoyez garde une copie filtrée sans <code>fn</code>. Dans <code>emit</code>, utilisez <code>?? []</code> pour les noms que personne n’écoute."
+ },
+ "bug-expert": {
+  "l": "<p>« Maximum call stack size exceeded » veut dire qu’une fonction s’appelle elle-même sans fin. Regardez le cas d’arrêt, et vérifiez que chaque appel travaille sur quelque chose de plus <b>petit</b>.</p>",
+  "q": "Réparez les deux. <code>factorial(4)</code> vaut 4 × 3 × 2 × 1 = 24, et <code>factorial(0)</code> vaut 1. <code>depth(list)</code> est le nombre de listes les unes dans les autres : <code>depth([1])</code> vaut 1 et <code>depth([[1], 2])</code> vaut 2.",
+  "h": "<code>factorial</code> a besoin d’un cas pour 0. Dans <code>depth</code>, gardez la plus grande réponse avec <code>Math.max</code>, et comptez la liste elle-même : <code>return most + 1</code>."
+ },
+ "try-expert": {
+  "l": "<p>Pas d’exemple. <code>===</code> dit que deux objets au même contenu sont différents. Toute bibliothèque de test a besoin d’une fonction qui regarde à l’intérieur. Vous allez l’écrire.</p>",
+  "q": "Écrivez <code>deepEqual(a, b)</code>. Il renvoie vrai quand deux valeurs sont pareilles, ou quand ce sont des objets ou des tableaux avec les mêmes clés et des valeurs profondément égales. Une liste n’est jamais égale à un objet simple. Attention à <code>null</code>.",
+  "h": "D’abord, <code>a === b</code> est vrai. Ensuite, si l’un n’est pas un objet ou est null, c’est faux. Comparez <code>Array.isArray</code>, puis le nombre de clés, puis chaque clé avec <code>deepEqual</code> à nouveau."
+ },
+ "chain": {
+  "l": "<p>Avant <code>await</code>, on utilisait des <b>callbacks</b> pour le travail lent, et des callbacks dans des callbacks sont difficiles à lire. <code>then</code> a réglé ça. Il redonne une <b>nouvelle promesse</b>, pour faire une chaîne. Ce que vous renvoyez passe au <code>then</code> suivant.</p><p>Un seul <code>catch</code> à la fin gère une erreur de n’importe quelle étape. <code>finally</code> s’exécute toujours. Vous verrez des chaînes dans beaucoup de code : il faut savoir les lire.</p>",
+  "q": "Sans <code>await</code>, écrivez <code>report(id)</code>. Il appelle <code>loadShip(id)</code>, puis <code>loadCrew(ship.name)</code>, et donne un texte comme <code>Pearl: 2 divers</code>. Si quelque chose échoue, il donne <code>No report</code>. Puis écrivez <code>promisify(fn)</code>, qui transforme une fonction à callback en une fonction qui renvoie une promesse.",
+  "h": "Il faut le vaisseau et l’équipage ensemble : mettez donc le dernier <code>then</code> dedans : <code>.then(ship =&gt; loadCrew(ship.name).then(crew =&gt; …))</code>. Dans <code>promisify</code>, appelez <code>fn(arg, (error, value) =&gt; …)</code>."
+ },
+ "eventloop": {
+  "l": "<p>JavaScript fait une chose à la fois. Le travail qui attend entre dans une file, et la <b>boucle d’événements</b> prend le job suivant quand le code en cours est fini.</p><p>Il y a deux files. Les promesses vont dans la file rapide (<b>microtâches</b>). Les minuteurs et les clics vont dans la file lente (<b>tâches</b>). Après le code en cours, JavaScript vide complètement la file rapide, et seulement ensuite prend un job dans la file lente. Donc <code>setTimeout(fn, 0)</code> n’est jamais « maintenant ».</p>",
+  "q": "D’abord, lisez ce code et mettez ses lettres dans <code>order</code>, dans l’ordre d’affichage :<br><code>setTimeout(() =&gt; log(\"A\"), 0); log(\"B\"); Promise.resolve().then(() =&gt; log(\"C\")); log(\"D\");</code><br>Puis écrivez <code>inOrder(log)</code>. Il a une seule ligne pour chaque mot. Changez-le pour que <code>log</code> reçoive <code>first</code>, <code>second</code>, <code>third</code>, sans déplacer aucune ligne.",
+  "h": "Le code en cours d’abord, puis les promesses, puis les minuteurs. Dans <code>inOrder</code>, mettez <code>third</code> dans un <code>setTimeout</code> et <code>second</code> dans <code>Promise.resolve().then( )</code>."
+ },
+ "race": {
+  "l": "<p><code>Promise.all</code> échoue dès qu’un job échoue. <code>Promise.allSettled</code> les attend tous et dit comment chacun a fini. <code>Promise.race</code> prend le premier qui finit, bien ou mal. <code>Promise.any</code> prend le premier <b>succès</b>.</p><p>Une course contre un minuteur vous donne une limite de temps.</p>",
+  "q": "Écrivez <code>withLimit(promise, ms)</code>. Il donne la réponse de la promesse, mais rejette avec l’Error <code>Too slow</code> quand elle prend plus de <code>ms</code>. Écrivez <code>onlyGood(promises)</code>, qui attend toutes et renvoie une liste des valeurs qui ont marché.",
+  "h": "Faites une seconde promesse qui appelle <code>reject(new Error(\"Too slow\"))</code> dans un <code>setTimeout</code>. Dans <code>onlyGood</code>, filtrez par <code>r.status === \"fulfilled\"</code>, puis mappez vers <code>r.value</code>."
+ },
+ "iterators": {
+  "l": "<p><code>for…of</code> et le spread marchent sur les tableaux, les textes, les Maps et les Sets. Ils peuvent aussi marcher sur <b>vos</b> objets. L’objet a besoin d’une méthode avec le nom spécial <code>[Symbol.iterator]</code>.</p><p>Un <b>symbole</b> est une clé unique qui ne se mélange jamais avec les noms normaux. La méthode renvoie un <b>itérateur</b> : un objet dont <code>next()</code> donne <code>{ value, done }</code>. Un générateur écrit tout ça pour vous, avec un <code>*</code> avant le nom.</p>",
+  "q": "Écrivez la classe <code>Range</code>. <code>new Range(from, to)</code> s’utilise dans <code>for…of</code> et le spread, et donne chaque nombre entier de <code>from</code> à <code>to</code>. Puis écrivez le générateur <code>take(n, list)</code>, qui ne donne que les n premiers éléments de tout ce qui se parcourt, même sans fin.",
+  "h": "Dans <code>take</code>, comptez les éléments et faites <code>return</code> quand vous en avez n. Vérifiez n avant de demander l’élément suivant, pour que <code>take(0, …)</code> ne donne rien."
+ },
+ "asyncgen": {
+  "l": "<p>Les grandes données arrivent par pages : d’abord 20 éléments, puis les 20 suivants. Un <b>générateur async</b> peut attendre <b>et</b> donner les valeurs une à la fois. Lisez-le avec <code>for await (… of …)</code>.</p><p>Le meilleur : il ne charge une page que quand quelqu’un en a besoin. Si le lecteur s’arrête tôt, les autres pages ne sont jamais chargées.</p>",
+  "q": "<code>loadPage(n)</code> donne une promesse pour <code>{ items, next }</code>. <code>next</code> est le numéro de la page suivante, ou <code>null</code> à la fin. Écrivez <code>allItems()</code>, un générateur async qui commence à la page 1 et donne chaque élément. Écrivez <code>findItem(name)</code>, qui renvoie vrai dès qu’il voit le nom, et faux sinon.",
+  "h": "Dans la boucle : chargez la page, faites <code>yield*</code> sur ses éléments (cela donne chacun), puis mettez <code>page = data.next</code>. Dans <code>findItem</code>, faites <code>return true</code> dans le <code>for await</code>."
+ },
+ "curry": {
+  "l": "<p>De petites fonctions se rassemblent comme des briques. <b>Composer</b> veut dire que la réponse d’une fonction entre dans la suivante. <b>Currifier</b> veut dire donner les arguments un à la fois : <code>add(2)(3)</code>. Alors <code>add(2)</code> est une fonction utile à elle seule.</p><p>Une fonction <b>pure</b> donne toujours la même réponse pour la même entrée et ne change rien dehors. Les fonctions pures sont les plus faciles à tester et à combiner.</p>",
+  "q": "Écrivez <code>pipe(...fns)</code>. Il renvoie une fonction qui envoie une valeur dans toutes les fonctions, de gauche à droite. Écrivez <code>curry(fn)</code> pour une fonction avec un nombre libre de paramètres, pour que <code>curry(f)(1)(2)(3)</code> et <code>curry(f)(1, 2)(3)</code> donnent tous deux <code>f(1, 2, 3)</code>.",
+  "h": "<code>pipe</code> est un <code>reduce</code> sur les fonctions. <code>fn.length</code> est le nombre de paramètres. Tant que vous avez moins d’arguments que ça, renvoyez une fonction qui en rassemble plus."
+ },
+ "proxy": {
+  "l": "<p>Un <b>Proxy</b> se tient devant un objet et attrape ce qu’on lui fait. Vous lui donnez des <b>trappes</b> : <code>get</code> s’exécute quand on lit une valeur, et <code>set</code> quand on en change une. Une trappe <code>set</code> doit renvoyer true.</p><p><code>Reflect.get</code> et <code>Reflect.set</code> font l’action normale. Vue, une bibliothèque web connue, utilise des proxies pour remarquer quand les données changent.</p>",
+  "q": "Écrivez <code>watch(o, fn)</code>. Il renvoie un proxy qui marche comme <code>o</code>, et appelle <code>fn(key, value)</code> après chaque changement. Écrivez <code>strict(o)</code>, un proxy qui lance une Error <code>No key: speed</code> quand on lit une clé qui n’existe pas.",
+  "h": "Dans la trappe <code>set</code>, appelez <code>Reflect.set</code>, puis <code>fn(key, value)</code>, puis renvoyez true. Dans <code>strict</code>, testez <code>key in target</code> dans la trappe <code>get</code>."
+ },
+ "weak": {
+  "l": "<p>JavaScript nettoie les objets que personne ne peut atteindre. C’est le <b>ramasse-miettes</b> (garbage collection). Mais un <code>Map</code> tient à ses clés : les objets dedans ne sont donc jamais nettoyés. C’est une <b>fuite de mémoire</b>.</p><p>Un <code>WeakMap</code> ne tient pas à ses clés. Quand l’objet disparaît, son entrée peut partir aussi. Ses clés doivent être des objets, et on ne peut pas le parcourir en boucle. Utilisez-le pour garder des notes sur des objets qui ne sont pas à vous. <code>WeakSet</code> fait pareil pour « ai-je déjà vu celui-ci ? ».</p>",
+  "q": "Écrivez <code>visits(o)</code> : il renvoie combien de fois il a été appelé avec ce même objet, sans changer l’objet. Écrivez <code>cached(fn)</code> : une nouvelle version d’une fonction qui prend un objet, et calcule la réponse une seule fois par objet. Utilisez des WeakMaps.",
+  "h": "<code>(counts.get(o) ?? 0) + 1</code>. <code>cached</code> est comme <code>memoize</code> de La Fosse, avec un WeakMap à la place du Map."
+ },
+ "store": {
+  "l": "<p>Les grandes applications gardent leurs données au même endroit, appelé un <b>store</b>. Personne ne change les données directement. Vous <b>envoyez une action</b>, un <b>reducer</b> calcule les nouvelles données, et tous ceux qui écoutent sont prévenus. Redux, une bibliothèque connue, marche comme ça.</p><p>Le reducer est une fonction pure. Il renvoie un <b>nouvel</b> objet et ne change jamais l’ancien.</p>",
+  "q": "Écrivez <code>createStore(reducer, state)</code> avec <code>getState()</code>, <code>dispatch(action)</code> et <code>subscribe(fn)</code>, qui renvoie une fonction qui arrête d’écouter. Appelez les écouteurs seulement quand l’état est vraiment nouveau. Puis écrivez <code>crewReducer</code> pour une liste de noms, avec les actions <code>{ type: \"add\", name }</code> et <code>{ type: \"remove\", name }</code>.",
+  "h": "Dans <code>dispatch</code>, prenez <code>const next = reducer(state, action)</code>. Si <code>next !== state</code>, enregistrez-le et appelez chaque écouteur. Le reducer utilise <code>[...state, action.name]</code> et <code>filter</code>."
+ },
+ "proj-files": {
+  "l": "<p>Vous allez faire <b>Fish finder</b>, une petite application qui charge des poissons et les cherche. Les vraies applications gardent leur code dans plusieurs fichiers, pour que chaque fichier ait un seul travail. Ces fichiers s’appellent des <b>modules</b>.</p><p><code>export</code> laisse d’autres fichiers utiliser une fonction. <code>import</code> la fait entrer. L’adresse commence par <code>./</code>, ce qui veut dire « dans le même dossier ».</p><p>Utilisez les onglets au-dessus de l’éditeur pour changer de fichier. <code>main.js</code> est le fichier qui démarre l’application.</p>",
+  "q": "Dans <code>data.js</code>, terminez <code>search(list, text)</code>. Il renvoie les poissons dont le nom contient le texte, en minuscules ou en majuscules. Exportez-le. Puis importez-le en haut de <code>main.js</code>.",
+  "h": "Utilisez <code>filter</code> avec <code>fish.name.toLowerCase().includes(text.toLowerCase())</code>. Écrivez <code>export</code> avant <code>function</code>. La première ligne de main.js est <code>import { search } from \"./data.js\";</code>"
+ },
+ "proj-load": {
+  "l": "<p>Les applications gardent rarement les données dans le code. Elles les chargent depuis internet avec <code>fetch(address)</code>. Les données arrivent souvent en <b>JSON</b>, du texte qui ressemble à des tableaux et des objets JavaScript.</p><p>Le chargement prend deux attentes : une pour la <b>réponse</b>, et une pour <code>response.json()</code>, qui transforme le texte en vraies valeurs.</p><p>Dans le jeu, <code>fetch</code> utilise une copie d’entraînement de <code>fish.json</code>. Le même code charge le vrai fichier sur un vrai site.</p>",
+  "q": "Dans <code>data.js</code>, exportez une fonction async <code>loadFish()</code>, qui charge <code>\"fish.json\"</code> et renvoie la liste. Dans <code>main.js</code>, importez-la et chargez les poissons. Montrez le nombre de poissons dans le statut, comme <code>5 fish loaded</code>.",
+  "h": "Importez avec <code>import { loadFish } from \"./data.js\";</code> Dans main.js, utilisez <code>const fish = await loadFish();</code> puis <code>status.textContent = fish.length + \" fish loaded\";</code>"
+ },
+ "proj-fail": {
+  "l": "<p>Internet échoue de deux façons. Sans <b>connexion</b>, <code>fetch</code> lance une erreur. Mais quand le serveur répond avec une <b>page d’erreur</b>, <code>fetch</code> ne lance rien. Vous devez vérifier <code>response.ok</code> vous-même.</p><p>Une bonne application ne laisse jamais les gens devant « Loading... » pour toujours. Elle leur dit ce qui s’est passé.</p>",
+  "q": "Dans <code>loadFish</code>, lancez une Error <code>Could not load the fish</code> quand la réponse n’est pas ok. Dans <code>main.js</code>, utilisez try et catch. Si le chargement échoue, le statut dit <code>Sorry, the fish did not load.</code>",
+  "h": "Mettez la vérification entre <code>fetch</code> et <code>response.json()</code>. Dans main.js, mettez les deux dernières lignes dans <code>try { }</code> et changez le statut dans <code>catch (error) { }</code>."
+ },
+ "proj-page": {
+  "l": "<p>Maintenant un troisième fichier, <code>page.js</code>. Son seul travail est de changer la page. <code>data.js</code> ne connaît rien de la page, et <code>page.js</code> ne connaît rien du chargement. Quand quelque chose casse, vous savez quel fichier ouvrir.</p><p>Une fonction qui dessine une liste doit <b>vider la liste d’abord</b>. Vous pouvez ensuite la rappeler avec de nouvelles données.</p>",
+  "q": "Dans <code>page.js</code>, exportez <code>showFish(list, fish)</code>. Il vide la liste, puis ajoute un <code>&lt;li&gt;</code> pour chaque poisson, comme <code>Lionfish, 50 m</code>. Dans <code>main.js</code>, importez-la et montrez les poissons chargés dans <code>#list</code>.",
+  "h": "Le texte de chaque élément est <code>`${one.name}, ${one.depth} m`</code>. Dans main.js, ajoutez <code>import { showFish } from \"./page.js\";</code> et appelez <code>showFish(list, fish);</code> après le chargement des poissons."
+ },
+ "proj-app": {
+  "l": "<p>Toutes les parties sont prêtes. Maintenant, reliez-les : chargez les poissons, montrez-les tous, et cherchez quand quelqu’un appuie sur le bouton.</p><p>Dans <code>main.js</code>, une fonction peut faire les deux travaux. Appelez-la une fois au début, et encore à chaque clic. Un champ de recherche vide trouve tous les poissons, car chaque nom contient <code>\"\"</code>.</p><p>Après cette étape, le <a href=\"project/guide.html\">guide</a> montre comment mettre une application comme celle-ci sur internet.</p>",
+  "q": "Quand on clique sur <code>#go</code>, cherchez le texte de <code>#word</code>, sans les espaces autour. Montrez les poissons trouvés dans la liste, et le nombre dans le statut, comme <code>3 fish found</code>. Au début, montrez tous les poissons de la même façon : <code>5 fish found</code>.",
+  "h": "Importez <code>search</code> aussi. Après le chargement, écrivez une fonction <code>update</code> dans <code>try</code>. Elle fait <code>const found = search(fish, word.value.trim());</code>, puis appelle <code>showFish(list, found)</code> et change le statut."
+ }
+}
